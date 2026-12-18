@@ -1,0 +1,64 @@
+{
+  "folders": [
+    { "name": "app", "path": "." },
+    { "name": "tools", "path": "scripts" }
+  ],
+  "settings": {
+    "files.exclude": {
+      "scripts": true,
+      "supabase/functions": true,
+      "node_modules": true,
+      "dist": true
+    }
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "dev",
+        "type": "shell",
+        "command": "npm.cmd run dev",
+        "options": { "cwd": "${workspaceFolder:app}" },
+        "isBackground": true,
+        "problemMatcher": {
+          "owner": "vite",
+          "pattern": { "regexp": "^(.*):(\\d+):(\\d+):\\s+(.*)$", "file": 1, "line": 2, "column": 3, "message": 4 },
+          "background": { "beginsPattern": "VITE v", "endsPattern": "Local" }
+        }
+      },
+      {
+        "label": "open edge",
+        "type": "shell",
+        "command": "Start-Process msedge -ArgumentList '--remote-debugging-port=9333','--user-data-dir=${env:TEMP}\\rubric-debug-profile','--no-first-run','http://localhost:5173/jobs'",
+        "dependsOn": "dev",
+        "problemMatcher": []
+      }
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "App: Edge",
+        "type": "msedge",
+        "request": "attach",
+        "address": "127.0.0.1",
+        "port": 9333,
+        "urlFilter": "http://localhost:5173/*",
+        "webRoot": "${workspaceFolder:app}",
+        "preLaunchTask": "open edge"
+      },
+      {
+        "name": "Tools: report",
+        "type": "node",
+        "request": "launch",
+        "program": "${workspaceFolder:tools}/platform-report.ts",
+        "cwd": "${workspaceFolder:app}",
+        "console": "integratedTerminal"
+      }
+    ],
+    "compounds": [
+      { "name": "App + report", "configurations": ["App: Edge", "Tools: report"] }
+    ]
+  }
+}

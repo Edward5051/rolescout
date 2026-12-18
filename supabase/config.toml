@@ -1,0 +1,10 @@
+# Partial Supabase CLI config. Settings that aren't listed use the CLI defaults.
+project_id = "rubric"
+
+# Browsers follow Apply links without an Authorization header, so `go` must accept unauthenticated requests.
+[functions.go]
+verify_jwt = false
+
+# Admin-only. The function checks profiles.is_admin itself.
+[functions.link-check]
+verify_jwt = true

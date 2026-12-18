@@ -1,0 +1,3 @@
+#!/bin/sh
+echo "pre-commit: running npm run check"
+npm run check
